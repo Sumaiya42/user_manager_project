@@ -1,11 +1,15 @@
-# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+login:
+    path: /login
+    controller: App\Controller\LoginController::login
 
-# This file is the entry point to configure the routes of your app.
-# Methods with the #[Route] attribute are automatically imported.
-# See also https://symfony.com/doc/current/routing.html
+logout:
+    path: /logout
+    controller: App\Controller\LoginController::logout
 
-# To list all registered routes, run the following command:
-#   bin/console debug:router
+register:
+    path: /register
+    controller: App\Controller\RegisterController::register
 
-controllers:
-    resource: routing.controllers
+dashboard:
+    path: /dashboard
+    controller: App\Controller\UserController::dashboard
