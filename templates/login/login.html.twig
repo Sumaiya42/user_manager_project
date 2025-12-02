@@ -1,0 +1,98 @@
+{# templates/login/login.html.twig #}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login - User Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-container {
+            display: flex;
+            flex-direction: row;
+            height: 100vh;
+        }
+
+        .login-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            background-color: #fff;
+        }
+
+        .login-left form {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #1d4ed8;
+        }
+
+        .login-right {
+            flex: 1;
+            background-image: url('/images/right-image.png'); 
+            background-size: cover;
+            background-position: center;
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+            }
+            .login-right {
+                height: 200px;
+                flex: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <div class="login-left">
+        <div class="logo">USER MANAGER</div>
+
+        <form method="POST">
+            <h5 class="mb-3">Sign in to your account</h5>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <div class="mb-3">
+                <input type="email" name="email" class="form-control" placeholder="E-mail" required>
+            </div>
+
+            <div class="mb-3">
+                <input type="password" name="password" class="form-control" placeholder="Password" required>
+            </div>
+
+            <div class="form-check mb-3">
+                <input type="checkbox" name="remember" class="form-check-input" id="rememberCheck">
+                <label class="form-check-label" for="rememberCheck">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Sign In</button>
+
+            <div class="d-flex justify-content-between mt-3">
+                <a href="{{ path('app_register') }}">Sign up</a>
+                <a href="#">Forgot password?</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="login-right"></div>
+</div>
+</body>
+</html>
